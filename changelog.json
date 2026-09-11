@@ -1,6 +1,6 @@
 [
   {
-    "version": "1.5.9",
+    "version": "1.6.0",
     "changes": [
       "Added: you can now paste an existing FoxPro/report query and ask IntraMind to translate it into a question it can answer.",
       "Fixed: total-sales style questions could give a different total depending on how the question was phrased, from two calculations that weren't always consistent with each other.",
