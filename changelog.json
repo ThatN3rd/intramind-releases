@@ -1,6 +1,322 @@
 [
   {
-    "version": "1.6.0",
+    "version": "2.0.0",
+    "changes": [
+      "Fixed: the updater now writes the tier setting in the form every version understands, so an install set up as Insight keeps the right sign-in rules."
+    ]
+  },
+  {
+    "version": "1.7.29",
+    "changes": [
+      "New: a customer can install IntraMind on their own EBMS server with an activation code from Lumetra.",
+      "New: Lumetra's admin portal has a Pending installs list to create activation codes and follow each install until it is live.",
+      "Fixed: new installs now work with the portal's tier switch, key rotation and restore."
+    ]
+  },
+  {
+    "version": "1.7.28",
+    "changes": [
+      "New: Lumetra's admin portal can switch an install between Insight and Assist, rotate an install's portal key, add a new client, and restore its own data from a backup in the browser. If Assist is not set up on an install yet, the portal says why it can't switch.",
+      "New: the updater can now change the settings file during an update, so future setting changes arrive without anyone editing the file by hand.",
+      "New: the status check now reports the install's tier and whether it is linked to the portal (never the key itself).",
+      "Fixed: updating the portal no longer loses clients or keys. Its data now lives outside the code folder, every change is backed up first, and a removed client's key is kept, not deleted."
+    ]
+  },
+  {
+    "version": "1.7.27",
+    "changes": [
+      "Fixed: asking for the vehicles or machines we own now lists serialized units and no longer returns look-alike parts.",
+      "Fixed: asking whether a unit is leased or financed now says EBMS does not record leases instead of answering no."
+    ]
+  },
+  {
+    "version": "1.7.26",
+    "changes": [
+      "Fixed: a folder margin report for a partial folder name says which folders matched."
+    ]
+  },
+  {
+    "version": "1.7.25",
+    "changes": [
+      "Fixed: a question about the items in a named folder uses the folder with exactly that name first, so the same question lists the same items each time, and says which folders a partial name matched; a folder margin report lists the items sold in the period and says how many others had no sales."
+    ]
+  },
+  {
+    "version": "1.7.24",
+    "changes": [
+      "Fixed: asking for a field whose name has a slash in it (like Insurance/Registration) now reads that one field instead of failing on a second, made-up one.",
+      "Fixed: IntraMind can now tell you whether an item or a serialized unit has documents on its Documents tab, and their dates. It can't open the documents.",
+      "Fixed: asking for the serialized equipment in each subfolder of a folder now lists every unit, grouped by subfolder.",
+      "Fixed: asking when a unit or item was purchased now gives the purchase date instead of a refusal. For a serialized unit this is the unit's manufacture/purchase date field (MFG_DATE), which is normally the vendor invoice date.",
+      "Fixed: if a question's answer would include the contents of an attached file, IntraMind now shows only its size (for example \"<binary, 12000 bytes>\") instead of sending the file itself to your browser or to the AI model.",
+      "Note: these fixes (slash labels, the Documents tab, serialized units per subfolder, purchase date) were checked on demo data only; the client data that raised them could not be reached."
+    ]
+  },
+  {
+    "version": "1.7.23",
+    "changes": [
+      "Fixed: choosing \"read as another type\" on a draft now also keeps the name, the PO number and the document date. For example, a vendor bill read as a sales order fills the customer name from the vendor name, so you do not retype it. Fields you already filled are never overwritten, and amounts are not carried."
+    ]
+  },
+  {
+    "version": "1.7.22",
+    "changes": [
+      "Fixed: on an install with more than one currency, the total of open purchase orders now always says how many foreign-currency purchase orders are left out of it. Before, it could say none were left out when some were."
+    ]
+  },
+  {
+    "version": "1.7.21",
+    "changes": [
+      "Fixed: choosing \"read as another type\" on a draft (for example a vendor bill read as a sales order) now keeps the document's lines. Before, it could save a sales order with no lines.",
+      "Changed: if no lines can be read as the chosen type, the draft is left as it was and a clear message says so, instead of saving an empty draft."
+    ]
+  },
+  {
+    "version": "1.7.20",
+    "changes": [
+      "Fixed: long bills and customer orders, up to 500 lines, now become drafts instead of \"too long to read in one go\".",
+      "Fixed: long documents dropped one at a time, or read again as another type, no longer fail after 100 seconds. IntraMind reads them in the background, shows how long it has been reading, and lets you stop.",
+      "Changed: long documents build their cards faster, because IntraMind looks up their parts in a few batches instead of one line at a time.",
+      "Fixed: a line that describes an inactive part now names that part and asks you to make it active or pick another, instead of offering to create a new part.",
+      "Fixed: when a vendor's cost in EBMS is for a different unit (for example per case while the part is counted each), a purchase order line no longer uses it. The line uses the part's own cost and tells you to check it.",
+      "Fixed: Undo of an older part import can now finish. Parts IntraMind can't prove the import added are left in EBMS and listed for you to check.",
+      "Changed: Clear leaves part imports that are being undone in the list and tells you how many it left.",
+      "Changed: reading a part import's history is faster."
+    ]
+  },
+  {
+    "version": "1.7.19",
+    "changes": [
+      "New: on the home dashboard you can drag a card by its grip to move it, and the Settings row for dashboard cards is now an Edit dashboard button that opens the dashboard editor.",
+      "Changed: the old checkbox list of dashboard cards in Settings is gone; add and remove cards from the editor instead."
+    ]
+  },
+  {
+    "version": "1.7.18",
+    "changes": [
+      "Fixed: on installs with foreign-currency documents, 'how much do customers owe us' now shows the converted total and the (CDN) column header."
+    ]
+  },
+  {
+    "version": "1.7.17",
+    "changes": [
+      "Fixed: asking for several customers or vendors by name in one question now finds a name typed with different spacing or a plural."
+    ]
+  },
+  {
+    "version": "1.7.16",
+    "changes": [
+      "Fixed: on a company whose data has no currency list, summary questions no longer fail with a \"relation does not exist\" error. IntraMind stops mentioning the currency list there, and if the company has documents in another currency it shows each currency's total separately.",
+      "Changed: when a question reads a table this company does not have, the automatic retry is now told so plainly.",
+      "Changed: on the dashboard, Needs attention now says how many sales orders and vendor bills are not in the dollar figure, for example \"$45,210 open (2 not included)\"."
+    ]
+  },
+  {
+    "version": "1.7.15",
+    "changes": [
+      "Changed: on an install with foreign-currency documents, totals in answers and on the dashboard are converted to your home currency at each document's own rate. In answers each currency is listed beneath the total; on the dashboard a note under the figure names the converted currencies.",
+      "Changed: documents in another currency without a usable exchange rate are left out of converted figures and counted in a note under the figure.",
+      "Changed: a pinned total that may add different currencies together without converting them now says so under the figure.",
+      "Changed: foreign-currency open purchase orders are not counted in the open purchase orders total; they show as unconfirmed.",
+      "Changed: Assist does not save a purchase order, sales order or bill in a foreign currency yet; enter those in EBMS.",
+      "Fixed: the bill currency check compares against your home currency instead of assuming CAD.",
+      "Changed: when IntraMind cannot read the company's currency setup, Assist now blocks saving a document printed in a foreign currency."
+    ]
+  },
+  {
+    "version": "1.7.14",
+    "changes": [
+      "Changed: dashboard money figures (the Key figures cards, the Purchaser and Sales view figures, the charts, Needs attention and the lists behind them) are now in your home currency. A document in another currency is converted at that document's own exchange rate, and a figure that includes one says so under it, for example \"Includes USD converted at each document's rate.\"",
+      "New: on a company that uses more than one currency, the lists behind the dashboard figures show each row's currency and its original amount next to the converted amount.",
+      "Fixed: sales figures on the dashboard now include credit memos, the same way the assistant's total sales answers do. On any company with credit memos these figures can read lower than before. The number of invoices shown under a sales figure is unchanged.",
+      "Changed: the cash received figures are still payments as received. On a company that uses more than one currency they say \"Payments as received; foreign-currency payments are not converted.\"",
+      "Changed: the Sales this month list now shows credit memos (marked \"credit\") and the amount of every row, and its footer reads Gross sales, Credit memos and Net sales.",
+      "Changed: because credit memos now count, the month before \"Sales, last month\" can come to $0 or less; the figure then shows no percentage, and \"New vs <month>\" only when that month had no invoices at all. A month in the Sales by month chart can also be below zero early in the month; its bar then sits on the zero line with the negative amount.",
+      "Changed: a salesperson's sales figure includes only the credit memos entered under that salesperson, so the salespeople's figures may not add up to the company's sales figure."
+    ]
+  },
+  {
+    "version": "1.7.13",
+    "changes": [
+      "Fixed: when a question's query fails on a long or binary value, the error IntraMind logs and reports no longer carries that value.",
+      "Fixed: asking for a customer's email address reads the customer's contact fields instead of failing on the email-list checkbox.",
+      "Fixed: customer and vendor names typed with different spacing or a plural (\"Northstar Metals\" for \"North Star Metal\") are now found.",
+      "Fixed: a customer or vendor name search that finds nothing is retried once with a looser match before IntraMind answers.",
+      "Fixed: \"items below minimum\" lists the same parts as the Parts to reorder card, and the cost to order them counts open purchase orders and uses the same order quantity as IntraMind's purchase-order drafts.",
+      "Fixed: \"what should I watch in my business\" answers from the Needs attention checks every time, instead of sometimes asking which area or declining.",
+      "Fixed: revenue and other financial totals grouped by currency no longer show a \"DOMESTIC\" or blank group beside the explicit home currency (for example CDN); they group by the effective currency, with the home currency taken from the dataset's currency setup. Known gap: a plain \"what does this year's revenue look like?\" on an install that has foreign-currency invoices can still add currencies into one total in some runs (live eval: 9 of 40); a server-side check for foreign-currency rows is planned."
+    ]
+  },
+  {
+    "version": "1.7.12",
+    "changes": [
+      "New: you can arrange the Key figures on your home screen. Press the pencil to move cards earlier or later, remove them, or add cards from a library (open sales orders, open purchase orders, bills due this week, cash received this week) or put back any you removed. Your arrangement is saved for you and \"Restore default\" puts the standard cards back.",
+      "Changed: the four headline figures (sales last month, owed to you, past due, you owe vendors) can now be moved or removed like any other card, and pinned answers have their own \"Pinned answers\" row below them.",
+      "Fixed: a pinned answer to a \"how many\" question (for example \"How many employees do we have?\") shows a count instead of a dollar amount (\"13\", not \"$13\"). Pins already saved with the wrong format show correctly without re-pinning."
+    ]
+  },
+  {
+    "version": "1.7.11",
+    "changes": [
+      "Fixed: when EBMS refuses the change to a purchase order while saving a bill on it, a bill you later enter on that PO by hand can no longer be undone by IntraMind.",
+      "Fixed: when Save is blocked because an earlier save of the same bill did reach EBMS, IntraMind now picks up that saved bill instead of refusing it as a duplicate.",
+      "New: \"Don't match\" warns you when a purchase order this bill could belong to has already received the stock, so it isn't received twice.",
+      "Fixed: a bill file that was already saved in the last 30 days (by you or anyone else in your company) is blocked at Save, and flagged when you upload it on its own (not in a batch of files read in the background).",
+      "New: IntraMind warns you when EBMS already has a bill that looks like the one you are saving.",
+      "Changed: when EBMS refuses to put a bill on a purchase order and gives a reason, the card shows EBMS's own reason.",
+      "Fixed: after a save on a purchase order timed out, IntraMind only counts it as saved when the PO in EBMS shows this bill's invoice and quantities; otherwise it changes nothing and asks you to check the PO in EBMS.",
+      "Fixed: when EBMS's gateway says it is too busy, IntraMind treats it as no answer from EBMS.",
+      "Fixed: a new part made by an earlier save attempt that timed out now gets its price check, so a part with no price is still named on the saved card.",
+      "Fixed: when IntraMind can't read a folder's price levels, a draft with a new part no longer fails to open; the card just leaves out the folder's Sales GL."
+    ]
+  },
+  {
+    "version": "1.7.10",
+    "changes": [
+      "New: a library of fixed dashboard cards you can add to the Pinned row from Settings. The first four (open sales orders, open purchase orders, bills due this week, cash received this week) are on by default; click one to see its rows."
+    ]
+  },
+  {
+    "version": "1.7.9",
+    "changes": [
+      "Changed: the Terms now describe IntraMind Assist; you will be asked to accept them again."
+    ]
+  },
+  {
+    "version": "1.7.8",
+    "changes": [
+      "New: a draft made from a document or a typed request now says \"Prepared with AI. Check it against the original before you save.\" A part import whose folder was suggested by AI says so too.",
+      "Changed: IntraMind no longer writes the AI's description of a document it could not use, or the AI service's error text, into its log.",
+      "New: IntraMind tells Lumetra's admin portal whether its daily Assist cleanup ran or was held back, so Lumetra can act on it. Only status and times are sent.",
+      "Changed: uninstalling IntraMind now lists any IntraMind data file kept outside its folders so it can be deleted."
+    ]
+  },
+  {
+    "version": "1.7.7",
+    "changes": [
+      "Fixed: a sales order read from a customer's PO now keeps the PO's printed subtotal, tax and total. After saving, the order says whether EBMS's total fits the PO's, and when it doesn't, the warning names the PO's printed total: when EBMS's total is higher, the PO may have a discount EBMS didn't apply; when EBMS's total is lower than the PO's, the PO may include freight or fees EBMS didn't add. IntraMind never applies the discount or changes a price on its own: check the prices, and Undo if they need changing."
+    ]
+  },
+  {
+    "version": "1.7.5",
+    "changes": [
+      "Fixed: Undo no longer deletes a new customer, vendor or part that someone already used in EBMS before IntraMind's copy of the data caught up: Undo now asks EBMS directly before deleting, and keeps the record when EBMS says it's in use.",
+      "Changed: When IntraMind can't check whether a record is used, Undo keeps it and says so, instead of saying it's used on other documents.",
+      "Fixed: A delete that EBMS finished but didn't answer is now counted as done."
+    ]
+  },
+  {
+    "version": "1.7.4",
+    "changes": [
+      "Fixed: a new part made by a draft or a part import is no longer left at a cost of 0, or without the count type you picked, without anyone being told. When EBMS doesn't confirm the cost, the part still counts as made (Undo removes it as before) and the card says to check it in EBMS. A retry, or the end of the import, reads the part and puts the cost back only if EBMS still shows 0, so a cost changed in EBMS since is never overwritten.",
+      "Fixed: part numbers with / # ? % & + or a space are sent to EBMS as exactly that part, so a part import no longer shows them as not in EBMS, and IntraMind never reads or updates one part in place of another.",
+      "Changed: when EBMS refuses one part in an import for a business reason, that part is listed with EBMS's reason and the import goes on. A refusal of your EBMS user's rights still stops the import, and so does EBMS refusing the first 10 parts for the same reason."
+    ]
+  },
+  {
+    "version": "1.7.3",
+    "changes": [
+      "Fixed: a bill saved on a purchase order is now checked against the PO as EBMS has it at that moment, so a line added or changed in EBMS since IntraMind's copy was updated is no longer added a second time. When the PO changed in EBMS after the draft was shown (or it is no longer the PO the draft was matched to), the save is refused and the draft shows the PO as it is now. If EBMS can't be read when the draft is opened, the card says so and saving checks EBMS again.",
+      "Fixed: saving a bill on a purchase order never lowers what EBMS shows as received. A bill for less than the PO has already received is blocked (enter it on the PO in EBMS), a bill for more says how much more it receives, and Undo refuses when EBMS has received something on the PO since the bill was saved. For bills saved from this version on, Undo removes only the lines the bill added, and refuses when other lines were added to the PO since.",
+      "Changed: a bill's purchase order options show the back-order suffix (PO 210504/1), up to 20 open POs that share parts with the bill are considered, and after saving the card warns when EBMS didn't take every change on the PO."
+    ]
+  },
+  {
+    "version": "1.7.2",
+    "changes": [
+      "New: Assist cleans up its own data every day. Uploaded bills and orders are kept at most 30 days, drafts are removed 90 days after their last change, and the write history (audit log) is removed after one year. The cleanup holds back if the server clock looks wrong or if more than half of a table would go at once, and it never touches EBMS. The \"Keep dropped documents\" company setting now offers 7, 14 or 30 days.",
+      "New: the application log and the error log are cleaned of entries older than one year.",
+      "Changed: the Terms now have their own version. You are asked to accept again once after this update, and from then on only when the Terms themselves change, not on every software update.",
+      "Changed: the Terms now carry their final dates and backup provider name; you will be asked to accept once more.",
+      "Changed: Assist drafts can have up to 500 lines. A document with more lines than fit lists the extra lines and blocks the save instead of dropping them. A \"reorder everything\" request for a vendor with more than 500 low parts says so and leaves the rest for a second request.",
+      "Changed: Assist never assumes a quantity. A line with no quantity must be filled in, and a quantity of 0, a negative or a huge one is blocked. A part number that comes from the other company's document is checked against EBMS's description before it is accepted. A purchase order read from a document lists any freight or discount it could not carry as a note, and its card now shows \"Subtotal (before tax)\".",
+      "Changed: a customer or vendor that exists but is inactive in EBMS is recognised instead of being proposed as a new duplicate, two new parts on one draft can no longer get the same ID, and a bill can create at most 5 new records, like orders.",
+      "Changed: clearing a typed price or cost puts the line back to EBMS's price, the vendor's cost or the cost printed on the document, and a new part's main vendor follows the purchase order's or bill's vendor.",
+      "Changed: a typed purchase or sales order request that is too long to finish now says so and asks you to split it, instead of drafting part of it.",
+      "Fixed: a save that timed out can no longer delete a new part, customer or vendor that EBMS had already used, editing a draft after a failed save checks EBMS first, and a user who can no longer create purchase orders can no longer edit or save one.",
+      "Fixed: Undo and rollback no longer report success when EBMS answers with something unexpected, and a draft opened during its save no longer loses the saved card's notes.",
+      "Fixed: a drafts file from an earlier test build now gets its missing audit column by itself.",
+      "Fixed: a part import where EBMS did not answer for some parts now ends as \"not finished, press Save to check them\" instead of \"saved\". IntraMind keeps a record of each part before changing it, re-checks the parts it did not hear back about before writing anything to them again, and Undo can put the old prices back.",
+      "Fixed: Undo works on a part import that did not finish, and a part created by an import that was cut off can be removed by Undo.",
+      "Fixed: pressing Undo on a part import a second time while its Undo was still running (a double-click or a second tab) froze every import on the server until IntraMind was restarted.",
+      "Changed: once an Undo has started on a part import, Save is refused until the Undo finishes (or the draft is discarded).",
+      "Changed: a part import cannot be switched between \"update\" and \"add\" once it has changed anything.",
+      "Changed: Clear in the Review list leaves a part import alone while its Undo is running.",
+      "New: before a vendor bill is saved, Assist asks EBMS whether the same invoice number from the same vendor is already there, in any status, and refuses to enter it twice. If EBMS cannot be asked, the save is refused and the draft is kept.",
+      "New: when EBMS refuses a new record or a document, the card now shows EBMS's own short reason, and a refused part with a bad G/L account says what to check.",
+      "New: a new part with no price warns on the card before saving, says so after saving when EBMS holds no price for it, and a later sales order using a part with no price anywhere in EBMS warns that the line will be $0.00.",
+      "Changed: the folder suggested for a new part now matches the folder name exactly and tries the three longest words of the description."
+    ]
+  },
+  {
+    "version": "1.7.1",
+    "changes": [
+      "New: IntraMind Assist. Draft and save purchase orders, sales orders, vendor bills (from a dropped PDF or photo), and new customers, vendors and parts into EBMS, entered as the signed-in EBMS user and only where writes are turned on. Review lists, search pickers, line editing, bill-to-PO matching and Open in EBMS links are included. Part import adds or updates parts in bulk.",
+      "New: in Assist, typing a request such as \"order everything that needs reordering from Acme\" drafts a purchase order with every part at or below its reorder point from that vendor.",
+      "New: a redesigned layout with a dashboard on the left and the assistant on the right, role-based views (Owner, Purchaser, Sales) and pinned answers.",
+      "New: user settings that follow the user, and company settings for EBMS Administrators.",
+      "Changed: the tiers are now called IntraMind Insight and IntraMind Assist, and every user signs in with a named EBMS user.",
+      "Changed: you must accept the Terms again after this update.",
+      "Fixed: order totals use the unprocessed-order total, and a list of open sales-order lines totals each line correctly; other sales totals are unchanged.",
+      "Fixed: users without access no longer see the Dashboard view control, and signing out clears Settings."
+    ]
+  },
+  {
+    "version": "1.6.3",
+    "changes": [
+      "Fixed: generated queries can no longer read the database's own system tables (table lists, server settings, other sessions' activity), and several other query-safety checks were tightened.",
+      "Fixed: sales totals that combine invoice headers with their line items are checked in more query shapes, so a total is no longer counted more than once; a retry fixes the query before it is shown.",
+      "Fixed: \"sales by customer and product\" style questions that ask for a running total beside grouped rows no longer fail with a database error.",
+      "Fixed: onboarding and install now catch a damaged or split API key line, show clear guidance when a service fails to start, and handle company names with special characters correctly.",
+      "Fixed: the portal could silently drop a customer's down-vote when the task tracker was briefly unavailable, and could show a failed channel switch as an error after it had actually succeeded; both now behave correctly, and customer usage counts are shown safely.",
+      "Fixed: the feedback watcher no longer files duplicate tickets when it cannot save its state, handles malformed entries without stopping, and cannot run twice at once.",
+      "Fixed: automatic updates now install a release's changed Python packages (downloaded before the service stops), restore the previous packages on a rollback, wait longer for the service to come back, skip a release that failed for 24 hours (the portal's \"Update Now\" still retries immediately), and keep the update schedule's staggered start time.",
+      "Fixed: a security gap where the updater's package installer could read a configuration file that any local user could create; it now ignores such files."
+    ]
+  },
+  {
+    "version": "1.6.2",
+    "changes": [
+      "Added: rental status, serial numbers, and added-cost-batch totals for serialized inventory items are now answerable directly, instead of the assistant refusing or guessing at an answer.",
+      "Fixed: a question about rental income (or a similar revenue category) for a specific month no longer gets a generic \"I can't answer that\" refusal.",
+      "Fixed: a question about a custom tab or field a customer added to EBMS now gets an honest, specific answer instead of a generic refusal.",
+      "Fixed: a \"where do I find X\" navigation-style question is no longer refused outright when a real, related answer is available instead.",
+      "Fixed: a margin/profit report's unclassified-revenue coverage check could understate a real gap when offsetting positive and negative unclassified amounts canceled out, or when net revenue was negative for the scope being reported on; it is now sign-robust in both cases.",
+      "Fixed: that same coverage check could read as \"no gap\" for a scope with no unclassified activity at all, instead of a clean zero; and the report can now explain what a share above 100%, or an undefined result from exactly $0 net revenue, actually means."
+    ]
+  },
+  {
+    "version": "1.6.1",
+    "changes": [
+      "Added: switching a customer's release channel, or turning admin actions on/off, now shows a confirmation message when it succeeds, not just when it fails.",
+      "Added: triggering a live update from the portal now asks for confirmation first.",
+      "Added: onboarding now cleans up the temporary plaintext secrets bundle from the admin's own machine after setup completes, instead of leaving it behind.",
+      "Fixed: a markdown table containing bold, italic, or code-formatted text with a \"|\" character in it (e.g. a status code) no longer desyncs the table's columns.",
+      "Fixed: pressing Enter twice quickly in the login password field could submit the login twice.",
+      "Fixed: dashboard KPI and chart errors now show the real server error message instead of a generic one, making outages easier to diagnose.",
+      "Fixed: the feedback \"thumbs up\" button could be clicked repeatedly before the request completed, recording duplicate feedback.",
+      "Fixed: several remaining network requests with no timeout could hang indefinitely on a dropped connection; all now fail visibly instead.",
+      "Fixed: several portal admin actions could fail silently with an unhandled error instead of a visible message.",
+      "Fixed: a folder/category-based report recipe (used across several report types) could match the wrong item, or miss matches entirely, when a folder name wasn't unique.",
+      "Fixed: a fabricated table/column reference in one report example has been corrected to the real schema.",
+      "Fixed: the dead-inventory report could count items that were still in an unposted/pending state.",
+      "Fixed: EBMSLiveAgent and the Cloudflare Tunnel service now genuinely recover after an unexpected crash -- previously a restart could be attempted but silently fail to actually bring the service back.",
+      "Fixed: an update triggered from the portal could occasionally hang indefinitely with no timeout; update and service start/stop operations are now all time-bounded.",
+      "Fixed: the installer and updater's own internal locking could occasionally misbehave under specific timing; hardened against several such races.",
+      "Fixed: log rotation could, in rare cases, stall the whole background service; decoupled from the process that could block it.",
+      "Fixed: uninstalling now actually tracks and reports real cleanup failures instead of always reporting success, and properly runs Python's own uninstaller rather than just deleting files.",
+      "Fixed: the installer's own downloads (Python, Cloudflare Tunnel) are now bounded, so a stalled download no longer hangs the install indefinitely.",
+      "Fixed: a missing or empty configuration file during install/update now fails immediately with a clear message instead of a confusing later crash.",
+      "Performance: scheduled auto-update times are now randomized per install, so many customers no longer hit the update server at the same moment.",
+      "Security: `/feedback` and several other endpoints now cap field lengths and rate-limit requests, closing a few narrow abuse/resource-exhaustion gaps.",
+      "Security: dashboard and chart endpoints, and portal-token-gated endpoints, now rate-limit independently instead of sharing a bucket with login -- heavy normal use of one no longer risks locking out the other.",
+      "Security: closed a rare SQL-safety-filter gap where a comment or literal string could hide a disallowed table/schema reference from the write-keyword and schema-isolation checks.",
+      "Security: a Postgres error message could occasionally leak more raw detail than intended in an error response; now sanitized.",
+      "Security: login attempts are now capped to a fixed memory footprint, closing a pre-authentication unbounded-growth gap."
+    ]
+  },
+  {
+    "version": "1.5.9",
     "changes": [
       "Added: you can now paste an existing FoxPro/report query and ask IntraMind to translate it into a question it can answer.",
       "Fixed: total-sales style questions could give a different total depending on how the question was phrased, from two calculations that weren't always consistent with each other.",
